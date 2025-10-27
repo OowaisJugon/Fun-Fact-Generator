@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Message App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+</head>
+<body>
+  <div id="rectangular_box">
+
+    <div class = "star_image">
+      <img src="star.jpg" alt="Star Image">
+    </div>
+
+    <div class="title">
+      <h1>Fun Fact Machine</h1>
+    </div>
+
+    <div class = "radio-buttons-box">
+      <h3>Select a Topic:</h3>
+          <form class="form" id="themeForm">
+            <div class="all6">
+            <div class="first3">
+              <input type="radio" id="animals" name="category" value="animals">
+              <label for="animals"><i class="fas fa-paw"></i> Animals</label>
+
+              <input type="radio" id="humans" name="category" value="humans">
+              <label for="humans"><i class="fas fa-user"></i> Humans</label>
+
+              <input type="radio" id="science" name="category" value="science">
+              <label for="science"><i class="fas fa-flask"></i> Science</label>
+            </div>
+            <div class="last3">
+              <input type="radio" id="technology" name="category" value="technology">
+              <label for="technology"><i class="fas fa-microchip"></i> Technology</label>
+
+              <input type="radio" id="geography" name="category" value="geography">
+              <label for="geography"><i class="fas fa-globe"></i> Geography</label>
+
+              <input type="radio" id="random" name="category" value="random">
+              <label for="random"><i class="fas fa-dice-six"></i> Random</label>
+            </div>
+            </div>
+            <div class = "submit-button">
+              <button type="submit">Generate Fun Facts</button>
+            </div>
+          </form>
+  </div>
+
+  <script>
+      const form = document.getElementById('themeForm');
+
+      form.addEventListener('submit', (e) => {
+          e.preventDefault(); //prevent page reload
+
+          //Get selected theme
+          const theme = document.querySelector('input[name="category"]:checked').value;
+
+          //Redirect to results page with query string
+          window.location.href = `secondpage.html?theme=${theme}`;
+      });
+  </script>
+</body>
+</html>

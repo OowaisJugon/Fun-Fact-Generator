@@ -1,0 +1,182 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top left, #ff00ff, transparent 40%),
+              radial-gradient(circle at bottom right, #00ffff, transparent 40%),
+              linear-gradient(135deg, #1a002b, #2a0050);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: "Comic Relief", system-ui;
+}
+
+
+#rectangular_box{
+  padding: 30px;
+  border-radius: 50px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 500px;
+  height: auto;
+  background: linear-gradient(#221b20,#9c24a4);
+  border:solid 4px #c1bbc0;
+
+}
+
+.star_image img{
+  border-radius: 250px;
+  width: 125px;
+  height: 125px;
+}
+
+h1{
+text-align: center;
+font-size: 42px;
+background: linear-gradient(135deg, #c7b9b9 0%, hsl(0, 0%, 100%) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent; 
+background-clip: text;
+margin-bottom: 10px;
+font-weight: 700;
+margin-top: -5px;
+font-family: "Comic Relief", system-ui;
+}
+
+.radio-buttons-box{
+  /* background:linear-gradient(135deg,#5b4d64, #b145ac);
+  border-radius: 12px; */
+  /* border: solid 2px #c1bbc0; */
+  padding: 10px;
+  margin-left: -5px;
+  /* 
+  margin-top: 15px;
+  margin-top: 15px; */
+  width: 350px;
+  font-family: Georgia;
+  transition: transform 0.3s ease;
+  /* margin: 30px auto 30px auto; */
+  overflow: hidden;
+  justify-self: center;
+
+}
+
+
+
+.radio-buttons-box h3{
+  /* background-color: #56356b; */
+  color:white;
+  /* border: solid 2px #c1bbc0; */
+  border-radius: 12px 12px 0 0;
+  padding: 10px;
+  margin: 40px auto;
+  width: 350px;
+  font-family: Georgia;
+  text-align: center;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  margin-left: -10px;
+  font-family: "Comic Relief", system-ui;
+}
+
+.radio-buttons-box label{
+  border: 2px solid #c1bbc0;
+  border-radius: 5px;
+  padding:8px;
+  width:125px;
+  gap:5px;
+  align-items: center;
+  justify-content: center;
+  margin:  10px 0px 0px 30px;
+  color:antiquewhite;
+  transition: transform 0.3s ease;
+  font-family: "Comic Relief", system-ui;
+}
+.all6 {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-left:  -35px;
+  margin-top: -15px;
+}
+
+.first3{
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  justify-content: space-between;
+}
+.last3{
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  justify-content: space-between;
+}
+
+
+.radio-buttons-box label:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px #a20cee;
+}
+
+.radio-buttons-box input[type="radio"]{
+  display:none;
+} 
+
+.radio-buttons-box input[type="radio"]:checked + label {
+  background-color: black;
+  color: white;
+  border: 2px solid white;
+}
+
+.submit-button button[type="submit"] {
+  background: linear-gradient(90deg, #750fa8, #56385b, #aa0eed);
+  border: solid 2px white;
+  color: white;
+  width: 300px;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 25px;
+  transition: transform 0.3s ease;
+  margin-top: 20px;
+  font-family: "Comic Relief", system-ui;
+}
+.submit-button button[type="submit"]:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 25px #a20cee;
+}
+.submit-button button[type="submit"]:active {
+  background-color: #222;
+  transform: scale(0.98);
+}
+
+@media (max-width: 600px) {
+  #rectangular_box {
+    width: 50%;
+    padding: 20px;
+  }
+  h1{
+    font-size: 32px;
+  }
+  .radio-buttons-box h3{
+    font-size: 15px;
+    justify-content: center;
+  }
+
+  .radio-buttons-box {
+    width: 100%;
+  }
+
+  .radio-buttons-box label {
+    width: 100px;
+    margin: 10px 5px 0px 5px;
+  }
+
+  .all6 {
+    flex-direction: column;
+    align-items: center;
+    margin-left: 0;
+  }
+
+  .submit-button button[type="submit"] {
+    width: 100%;
+  }
+}

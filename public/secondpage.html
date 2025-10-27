@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Message App</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="rectangular_box">
+
+    <div class = "star_image">
+      <img src="star.jpg" alt="Star Image">
+    </div>
+    <div class = "fun_fact_title">
+      <h2>Fun Facts:</h2>
+    </div>
+
+    <div class = "fun_fact_display">
+      <ul id="factList"></ul>
+    </div>
+
+  <div class = "return-button">
+    <a href="index.html"><button type="submit">Generate Other Fun Facts</button></a>
+  </div>
+
+  <script>
+      //Read the theme from query string
+      const params = new URLSearchParams(window.location.search);
+      const theme = params.get("theme");
+
+      //Fetch fun facts from backend
+      fetch(`/funfact?theme=${theme}`)
+          .then(res => res.json())
+          .then(data => {
+              const list = document.getElementById('factList');
+              data.facts.forEach(fact => {
+                  const li = document.createElement('li');
+                  li.textContent = fact;
+                  list.appendChild(li);
+              });
+          })
+          .catch(err => console.error("Error fetching fun facts:", err));
+  </script>
+</body>
+</html>

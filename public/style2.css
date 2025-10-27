@@ -1,0 +1,122 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top left, #ff00ff, transparent 40%),
+              radial-gradient(circle at bottom right, #00ffff, transparent 40%),
+              linear-gradient(135deg, #1a002b, #2a0050);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: "Comic Relief", system-ui;
+}
+
+.return-button a{
+  text-decoration: none;
+}
+
+#rectangular_box{
+  padding: 30px;
+  border-radius: 50px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 500px;
+  height: auto;
+  background: linear-gradient(#221b20,#9c24a4);
+  border:solid 4px #c1bbc0;
+
+}
+
+.star_image img{
+  border-radius: 250px;
+  width: 125px;
+  height: 125px;
+}
+
+h2{
+text-align: center;
+font-size: 42px;
+background: linear-gradient(135deg, #c7b9b9 0%, hsl(0, 0%, 100%) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent; 
+background-clip: text;
+margin-bottom: 10px;
+font-weight: 700;
+margin-top: -5px;
+font-family: "Comic Relief", system-ui;
+
+
+}
+ul{
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+li{
+   font-family: "Fredoka", sans-serif;
+   font-size: 25px;
+   text-align: justify;
+   box-sizing: border-box;
+   padding: 5px;
+   gap: 10px;
+   background-color: #F5EBDD;
+   border: 2px solid #49504f;
+   border-radius: 10px;
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+   margin: 3px;
+   transition: transform 0.3s ease;
+   width:500px;
+   color:#343435;
+   list-style-type: none;
+
+}
+li:hover{
+  transform:scale(1.03);
+  box-shadow:0 0 25px #a20cee;
+}
+
+
+.return-button button[type="submit"] {
+   background: linear-gradient(90deg, #750fa8, #56385b, #aa0eed);
+  border: solid 2px white;
+  color: white;
+  width: 400px;
+
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 25px;
+  transition: transform 0.3s ease;
+  margin-top: 15px;
+  font-family: "Comic Relief", system-ui;
+}
+.return-button button[type="submit"]:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 25px #a20cee;
+}
+.return-button button[type="submit"]:active {
+  background-color: #222;
+  transform: scale(0.98);
+}
+@media (max-width: 600px) {
+  #rectangular_box {
+    width: 80%;
+    padding: 20px;
+  }
+  h2{
+    font-size: 28px;
+  }
+  ul{
+    width: 100%;
+  }
+  li{
+    width: 100%;
+    font-size: 18px;
+  }
+  .return-button button[type="submit"] {
+    width: 100%;
+    font-size: 20px;
+  }
+}
