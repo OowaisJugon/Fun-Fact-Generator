@@ -20,7 +20,7 @@ body {
   border-radius: 50px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
   text-align: center;
-  width: 500px;
+  width: 800px;
   height: auto;
   background: linear-gradient(#221b20,#9c24a4);
   border:solid 4px #c1bbc0;
@@ -68,7 +68,7 @@ li{
    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
    margin: 3px;
    transition: transform 0.3s ease;
-   width:500px;
+   width:800px;
    color:#343435;
    list-style-type: none;
 
