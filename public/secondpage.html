@@ -3,47 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Message App</title>
+  <title>Fun Fact Generator |   Response</title>
   <link rel="stylesheet" href="style2.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-  <div id="rectangular_box">
+    <section id="main-content">
+        <div class="float-animation">
+            <img src="star.jpg" alt="Star Image"/>
+        </div>
 
-    <div class = "star_image">
-      <img src="star.jpg" alt="Star Image">
-    </div>
-    <div class = "fun_fact_title">
-      <h2>Fun Facts:</h2>
-    </div>
+        <div class="title">
+            <h1>Fun Fact Machine</h1>
+            <h2 id="category"></h2>
+        </div>  
+    </section>
 
-    <div class = "fun_fact_display">
-      <ul id="factList"></ul>
-    </div>
+    <section class="fact-display">
+      <div class="fact-box">
+        <h3><i class="fas fa-hat-wizard"></i> Fun Fact</h3>
+        <div id="loader"></div>
+        <div id="factContainer"></div>
+        <div id="blue-line"></div>
+      </div>
+    </section>
 
-  <div class = "return-button">
-    <a href="index.html"><button type="submit">Generate Other Fun Facts</button></a>
-  </div>
+    <section class="buttons">
+        <div id="home-btn">
+            <a href="index.html"><button class="btn"><i class="fas fa-home"></i> Home Page</button></a>
+        </div> 
 
-  <script>
-      //Read the theme from query string
-      const params = new URLSearchParams(window.location.search);
-      const theme = params.get("theme");
+        <div id="generate-more">
+            <button class="btn" id="new-fact-btn"><i class="fas fa-redo"></i> Generate Another Fun Fact</button>
+        </div>
+    </section>
+<script>
+  const params =new URLSearchParams(window.location.search); //Get para by URL
 
-      //Fetch fun facts from backend
+  //Writing into the category h2 element
+  const theme= params.get("theme");
+  const categoryElement= document.getElementById("category");
+  categoryElement.textContent="Category: " + theme;
+
+  const loader = document.getElementById("loader");
+  const newFactBtn = document.getElementById("new-fact-btn");
+  const displaydiv = document.getElementById('factContainer');
+
+  //Showing loader only when necessary
+  fetchFunFact = () => {
+      loader.style.display = 'block'; // Show loader
+      displaydiv.textContent = '';    // Clear previous fact
+
       fetch(`/funfact?theme=${theme}`)
-          .then(res => res.json())
-          .then(data => {
-              const list = document.getElementById('factList');
-              data.facts.forEach(fact => {
-                  const li = document.createElement('li');
-                  li.textContent = fact;
-                  list.appendChild(li);
-              });
-          })
-          .catch(err => console.error("Error fetching fun facts:", err));
-  </script>
+        .then(res => res.json())
+        .then(data => {
+          displaydiv.textContent=data.fact;
+        })
+        .catch(err => console.error("Error fetching fun fact:", err))
+        .finally(() => {
+        loader.style.display = 'none'; // Hide loader in all cases
+      });
+    };
+
+    //Fetching the theme
+    fetchFunFact();
+
+    //handle button click
+    newFactBtn.addEventListener('click', fetchFunFact);
+</script>
 </body>
 </html>

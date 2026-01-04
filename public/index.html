@@ -3,68 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Message App</title>
+  <title>Fun Fact Generator</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
 </head>
-<body>
-  <div id="rectangular_box">
 
-    <div class = "star_image">
-      <img src="star.jpg" alt="Star Image">
+<body>
+  <section id="main-content">
+
+    <div class="float-animation">
+      <img src="star.jpg" alt="Star Image"/>
     </div>
 
     <div class="title">
       <h1>Fun Fact Machine</h1>
+      <h2>Discover Interesting and Fascinating Fun Facts</h2>
+      <h3>Select a Topic</h3>
     </div>
+    
+    <div class="buttons"> 
+      <button class="btn" data-theme="Science">
+        <div class="btn-container">
+          <div class="icon">
+             <i class="fas fa-flask"></i>
+          </div>
 
-    <div class = "radio-buttons-box">
-      <h3>Select a Topic:</h3>
-          <form class="form" id="themeForm">
-            <div class="all6">
-            <div class="first3">
-              <input type="radio" id="animals" name="category" value="animals">
-              <label for="animals"><i class="fas fa-paw"></i> Animals</label>
+          <div class="btn-text">
+            Science
+          </div>
+        </div>
+      </button>
+  
+      <button class="btn" data-theme="Humans">
+        <div class="btn-container">
+          <div class="icon">
+             <i class="fas fa-user"></i>
+          </div>
 
-              <input type="radio" id="humans" name="category" value="humans">
-              <label for="humans"><i class="fas fa-user"></i> Humans</label>
+          <div class="btn-text">
+            Humans
+          </div>
+        </div>
+      </button>
 
-              <input type="radio" id="science" name="category" value="science">
-              <label for="science"><i class="fas fa-flask"></i> Science</label>
-            </div>
-            <div class="last3">
-              <input type="radio" id="technology" name="category" value="technology">
-              <label for="technology"><i class="fas fa-microchip"></i> Technology</label>
+      <button class="btn" data-theme="Geography">
+        <div class="btn-container">
+          <div class="icon">
+             <i class="fas fa-globe"></i>
+          </div>
 
-              <input type="radio" id="geography" name="category" value="geography">
-              <label for="geography"><i class="fas fa-globe"></i> Geography</label>
+          <div class="btn-text">
+            Geography
+          </div>
+        </div>
+      </button>
 
-              <input type="radio" id="random" name="category" value="random">
-              <label for="random"><i class="fas fa-dice-six"></i> Random</label>
-            </div>
-            </div>
-            <div class = "submit-button">
-              <button type="submit">Generate Fun Facts</button>
-            </div>
-          </form>
-  </div>
+      <button class="btn" data-theme="Technology">
+        <div class="btn-container">
+          <div class="icon">
+             <i class="fas fa-microchip"></i>
+          </div>
 
-  <script>
-      const form = document.getElementById('themeForm');
+          <div class="btn-text">
+            Technology
+          </div>
+        </div>
+      </button>
 
-      form.addEventListener('submit', (e) => {
-          e.preventDefault(); //prevent page reload
+      <button class="btn" data-theme="Animals">
+        <div class="btn-container">
+          <div class="icon">
+              <i class="fas fa-paw"></i>
+          </div>
 
-          //Get selected theme
-          const theme = document.querySelector('input[name="category"]:checked').value;
+          <div class="btn-text">
+            Animals
+          </div>
+        </div>
+      </button>
 
-          //Redirect to results page with query string
-          window.location.href = `secondpage.html?theme=${theme}`;
-      });
-  </script>
+      <button class="btn" data-theme="Random">
+        <div class="btn-container">
+          <div class="icon">
+             <i class="fas fa-dice-six"></i>
+          </div>
+
+          <div class="btn-text">
+            Random
+          </div>
+        </div>
+      </button>
+    </div>
+  </section>
+  
+<script>
+  //Loop through all buttons and add click event listeners
+document.querySelectorAll('.btn').forEach(button => {
+  button.addEventListener('click', function() {
+    const theme = this.dataset.theme;
+    window.location.href = "secondpage.html?theme=" + theme;
+  });
+});
+</script>
 </body>
 </html>

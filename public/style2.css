@@ -1,122 +1,173 @@
+:root{
+  --blue: #00b4ff;
+}
+
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: radial-gradient(circle at top left, #ff00ff, transparent 40%),
-              radial-gradient(circle at bottom right, #00ffff, transparent 40%),
-              linear-gradient(135deg, #1a002b, #2a0050);
-  background-attachment: fixed;
-  display: flex;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background-color: #f8fafc; /* soft background like in your screenshot */
+  color: #333;
+}
+
+section{
+ padding: 50px 0px;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 700; /* bold for "Fun Fact Machine" */
+  background: linear-gradient(90deg, #1e90ff, #00b4ff); /* nice blue gradient */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #6b7280; /* subtle grey tone for the subtitle */
+  margin-top: 0;
+}
+
+h3{
+  color: var(--blue);
+  font-size: 30px;
+  text-align: left;
+  margin-left: 40px;
+}
+
+.fact-box{
+  background-color: white;
+  border-radius: 15px;
+  border:none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  height:auto;
+  width:80%;
+  overflow: hidden;
+}
+
+.fact-box i {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* The floating motion */
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.fact-box:hover{
+  box-shadow: 0 4px 15px #71d4ff;
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.fact-display{
+  display:flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
-  font-family: "Comic Relief", system-ui;
+  padding:40px;
+  margin-top:-60px;
 }
 
-.return-button a{
-  text-decoration: none;
+#factContainer{
+  padding-bottom: 40px;
+  padding-right:15px;
+  text-align: left;
+  margin-left: 40px;
+}
+.float-animation img {
+  width: 75px;            
+  animation: float 3s ease-in-out infinite;
 }
 
-#rectangular_box{
-  padding: 30px;
-  border-radius: 50px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  text-align: center;
-  width: 800px;
-  height: auto;
-  background: linear-gradient(#221b20,#9c24a4);
-  border:solid 4px #c1bbc0;
-
+/* The floating motion */
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
 }
 
-.star_image img{
-  border-radius: 250px;
-  width: 125px;
-  height: 125px;
+.float-animation {
+  display: inline-block;
+  filter: drop-shadow(0 0 10px rgb(131, 201, 248));
 }
 
-h2{
-text-align: center;
-font-size: 42px;
-background: linear-gradient(135deg, #c7b9b9 0%, hsl(0, 0%, 100%) 100%);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent; 
-background-clip: text;
-margin-bottom: 10px;
-font-weight: 700;
-margin-top: -5px;
-font-family: "Comic Relief", system-ui;
-
-
-}
-ul{
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-li{
-   font-family: "Fredoka", sans-serif;
-   font-size: 25px;
-   text-align: justify;
-   box-sizing: border-box;
-   padding: 5px;
-   gap: 10px;
-   background-color: #F5EBDD;
-   border: 2px solid #49504f;
-   border-radius: 10px;
-   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-   margin: 3px;
-   transition: transform 0.3s ease;
-   width:800px;
-   color:#343435;
-   list-style-type: none;
-
-}
-li:hover{
-  transform:scale(1.03);
-  box-shadow:0 0 25px #a20cee;
+.fact-display i{
+  font-size: 30px;
+  color:white;
+  background-color: var(--blue);
+  border-radius: 50%;
+  padding:12px;
+  margin-right: 10px;
 }
 
+#blue-line{
+  width: 100%;
+  height: 7px;
+  background-color: var(--blue);
+  margin: 0 auto;
+  margin-top: 5px;
+}
 
-.return-button button[type="submit"] {
-   background: linear-gradient(90deg, #750fa8, #56385b, #aa0eed);
-  border: solid 2px white;
-  color: white;
-  width: 400px;
+.buttons{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top:-50px;
+  gap:20px;
+}
+.buttons i{
+ margin-right:5px;
+}
 
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 25px;
-  transition: transform 0.3s ease;
-  margin-top: 15px;
-  font-family: "Comic Relief", system-ui;
+#home-btn button{
+  background-color: white;
+  padding:10px 25px;
+  border-radius:10px;
+  border: solid 1px rgb(180, 180, 180);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+  cursor: pointer;
+  color:#4a4a4a;
 }
-.return-button button[type="submit"]:hover {
-  transform:scale(1.05);
-  box-shadow:0 0 25px #a20cee;
+
+#generate-more button{
+  background-color:var(--blue);
+  padding:10px 25px;
+  border-radius:10px;
+  border: solid 1px rgb(180, 180, 180);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+  color:white;
+  cursor: pointer;
 }
-.return-button button[type="submit"]:active {
-  background-color: #222;
-  transform: scale(0.98);
+
+#generate-more button:hover, #home-btn button:hover{
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
-@media (max-width: 600px) {
-  #rectangular_box {
-    width: 80%;
-    padding: 20px;
-  }
-  h2{
-    font-size: 28px;
-  }
-  ul{
-    width: 100%;
-  }
-  li{
-    width: 100%;
-    font-size: 18px;
-  }
-  .return-button button[type="submit"] {
-    width: 100%;
-    font-size: 20px;
+
+/* Center the loader */
+#loader {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin-top: 20px;
+  width: 120px;
+  height: 20px;
+  -webkit-mask: radial-gradient(circle closest-side,#000 94%,#0000) left/20% 100%;
+  background: linear-gradient(#00b4ff 0 0) left/0% 100% no-repeat #ddd;
+  animation: l17 2s infinite steps(6);
+}
+
+@keyframes l17 {
+  100% {
+    background-size: 120% 100%;
   }
 }
